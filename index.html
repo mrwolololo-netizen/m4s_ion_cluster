@@ -34,6 +34,24 @@
   #next{left:137px;bottom:8px;display:block}
   #reset{left:6px;top:6px}
   #role{left:6px;bottom:8px}
+   #boss  {
+    position: absolute;
+    left: 50%;                   /* center horizontally */
+    top: 50%;                    /* center vertically */
+    transform: translate(-50%, -50%);
+    width: 60px;                 /* tweak size here */
+    height: auto;
+    z-index: 2;                  /* below the clickable dots */
+    pointer-events: none;        /* don’t block clicks */
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); /* optional */
+    opacity: .75;
+  }
+  .arena { z-index: 0; }
+  .half  { z-index: 1; }   /* holds the glows */
+  #boss  { z-index: 2; }   /* your block already sets this */
+  .flash { z-index: 3; }
+  .dot   { z-index: 4; }
+  #elemIcon, #p2Icon, #reset, #role, #next { z-index: 5; }
 </style>
 </head>
 <body>
@@ -46,6 +64,8 @@
 
   <div class="board" id="board">
     <div class="arena"></div>
+    <!-- Boss sprite centered -->
+    <img id="boss" src="boss.png" alt="boss">
 
     <div id="topH" class="half"><div id="glowTop" class="glow"></div></div>
     <div id="botH" class="half"><div id="glowBot" class="glow"></div></div>
@@ -66,6 +86,8 @@
     <div id="reset" class="btn">↻</div>
     <div id="role" class="btn">MT</div>
     <div id="next" class="btn">NEXT</div>
+</div>
+
   </div>
 </div>
 
